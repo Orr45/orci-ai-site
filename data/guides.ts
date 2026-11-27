@@ -15,6 +15,19 @@ export interface GuideData {
 
 export const GUIDES: GuideData[] = [
   {
+    id: 'hebrew-text-animations',
+    title: '20 אנימציות טקסט בעברית',
+    description: '20 אנימציות טקסט שעובדות בעברית מימין לשמאל, מבום וגליץ\' ועד מכונת כתיבה, עם פרומפט ל-Claude והקוד המוכן של כל אחת',
+    summary: 'בום, גליץ\', פיענוח, מילוי נוזלי, תלת מימד, מרקר, מכונת כתיבה ועוד 13: כל האנימציות מהסרטון, בעברית אמיתית ומימין לשמאל. פרומפט אחד ל-Claude שבו משנים רק את הטקסט ואת שורת האנימציה, וליד כל אחת גם הקוד המוכן שבנינו לסרטון. פותחים בכרום, מחליפים מילה, ומקליטים את המסך.',
+    image: '/guides/guide-hebrew-text-animations.png',
+    href: '/guides/hebrew-text-animations',
+    category: 'טריקים',
+    popular: false,
+    isNew: true,
+    date: '2026-11-27',
+    free: false,
+  },
+  {
     id: 'lighting-prompts',
     title: '24 פרומפטים לתאורה קולנועית',
     description: 'מעלים תמונה אחת ל-ChatGPT ומקבלים אותה ב-24 תאורות של סט צילום, בלי פנסים ובלי סטודיו',

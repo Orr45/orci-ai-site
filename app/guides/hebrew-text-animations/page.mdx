@@ -1,0 +1,189 @@
+import Image from 'next/image'
+import { CopyPrompt } from '@/components/ui/CopyPrompt'
+import { Footer } from '@/components/layout/Footer'
+
+export const metadata = {
+  title: '20 אנימציות טקסט בעברית | Orci AI',
+  description: '20 אנימציות טקסט שעובדות בעברית מימין לשמאל: בום, גליץ\', פיענוח, מילוי, מכונת כתיבה ועוד. פרומפט אחד ל-Claude, והקוד המוכן של כל אחת.',
+}
+
+<div className="min-h-screen">
+
+{/* Hero Section */}
+<section className="cap-section cap-section-teal">
+  <div className="max-w-7xl mx-auto px-6">
+    <div className="cap-card text-center">
+      <h1 className="cap-hero-title mb-6 text-orci-cyan">
+        20 אנימציות טקסט בעברית
+      </h1>
+      <div className="text-xl md:text-2xl text-slate-300 leading-relaxed mb-6">
+        כל האנימציות מהסרטון, מימין לשמאל ובעברית אמיתית. פרומפט אחד ל-Claude, או הקוד המוכן של כל אחת.
+      </div>
+      <div className="flex flex-wrap gap-3 justify-center">
+        <span className="cap-badge text-sm">🤖 Claude</span>
+        <span className="cap-badge text-sm">✍️ עברית מימין לשמאל</span>
+        <span className="cap-badge text-sm">🎬 20 אנימציות</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Main Content */}
+<article className="cap-section cap-section-white">
+  <div className="max-w-4xl mx-auto px-6 space-y-8">
+
+    {/* The reel */}
+    <div className="cap-card">
+      <div className="my-2 max-w-sm mx-auto">
+        <video src="/guides/hebrew-text-animations/reel.mp4" poster="/guides/hebrew-text-animations/poster-reel.jpg" controls playsInline preload="none" className="w-full rounded-2xl bg-black" />
+        <p className="text-center text-sm text-orci-cyan font-bold mt-2">הסרטון המלא</p>
+      </div>
+    </div>
+
+    {/* How it works */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        איך זה עובד
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        כל אנימציה כאן היא <span className="text-orci-cyan font-bold">קוד</span>: קובץ HTML אחד שרץ בדפדפן. יש שתי דרכים להשתמש בהן:
+      </div>
+      <ul className="list-none space-y-3 mb-6">
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">1.</span><span className="pr-4 block"><span className="text-orci-cyan font-bold">עם Claude:</span> מדביקים את הפרומפט בצ'אט חדש, ומשנים בו 3 שורות: הטקסט שלכם, שורת האנימציה מהרשימה למטה, והרקע. Claude בונה את האנימציה, ואפשר לבקש ממנו שינויים במילים פשוטות.</span></li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">2.</span><span className="pr-4 block"><span className="text-orci-cyan font-bold">הקוד המוכן:</span> ליד כל אנימציה יש קישור לקובץ שבנינו לסרטון. פותחים אותו בכרום, ומחליפים את המילה בעברית שבין המירכאות (היא מופיעה בקוד בחלק של <span className="text-orci-cyan font-bold">build</span>).</span></li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">3.</span><span className="pr-4 block">מקליטים את המסך ומכניסים לעריכה. במק: <span className="text-orci-cyan font-bold">Cmd+Shift+5</span>. בווינדוס: <span className="text-orci-cyan font-bold">Win+Alt+R</span>.</span></li>
+      </ul>
+    </div>
+
+    {/* Step 1: the prompt */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 1: הפרומפט
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        הוא כבר מוכן עם האנימציה הראשונה (בום), כדי שתוכלו לנסות אותו כמו שהוא. החוקים שבסוף הם מה ששומר על העברית: אותיות מימין לשמאל, אותיות סופיות במקום, ובלי קפיצות.
+      </div>
+      <details className="my-6">
+        <summary className="cursor-pointer text-orci-cyan font-bold text-lg mb-3 list-none">
+          📋 לחצו לצפייה בפרומפט המלא
+        </summary>
+        <CopyPrompt prompt={`You are a motion designer who animates text in code. Build ONE self-contained HTML file with a single animated Hebrew text, the way it would appear in a Reels video.
+
+TEXT (Hebrew): בום
+ANIMATION: Zoom Shake — the word slams in from huge and blurred down to its size, a thin ring bursts out behind it, and the card shakes for a moment.
+BACKGROUND: a bright yellow card (#FFE500) with black text
+
+RULES
+1. Hebrew is right to left: use <html lang="he" dir="rtl">. If you animate letter by letter, put each character in its own inline-block span in normal reading order, so the first letter stays on the right. Never reverse the string, and keep final letters (ם ן ץ ף ך) as they are. Numbers stay left to right.
+2. Font: a heavy Hebrew font from Google Fonts (Heebo 900 or Rubik 900), big and centered on a 16:9 card that fills the window, on a near-black page.
+3. Use GSAP 3 from a CDN. Animate only transform, opacity, filter, clip-path and SVG strokes. Never animate letter-spacing, margins or width: they jitter. To spread letters apart, move each letter with x.
+4. Give every element its starting state before the animation begins, so nothing shows up in its final place first.
+5. The animation lands in under 1 second, holds for about 1.5 seconds, and loops forever.
+6. Add a small "↻" replay button in a corner.
+
+Return only the complete HTML file.`} />
+      </details>
+    </div>
+
+    {/* Step 2: the 20 animations */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 2: בוחרים אנימציה
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        מעתיקים את 3 השורות של האנימציה ומדביקים אותן בפרומפט במקום השורות <span className="text-orci-cyan font-bold">TEXT</span>, <span className="text-orci-cyan font-bold">ANIMATION</span> ו-<span className="text-orci-cyan font-bold">BACKGROUND</span>. את הטקסט מחליפים בשלכם.
+      </div>
+      <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {[
+          [`boom`, `בום`, `Zoom Shake`, `בום`, `Zoom Shake — the word slams in from huge and blurred down to its size, a thin ring bursts out behind it, and the card shakes for a moment.`, `a bright yellow card (#FFE500) with black text`],
+          [`glitch`, `גליץ'`, `RGB Glitch`, `גליץ'`, `RGB Glitch — the word splits into horizontal slices while red and cyan copies jump sideways for half a second, then it snaps clean; one short glitch again before the loop.`, `a near-black card with white text`],
+          [`decode`, `פיענוח`, `Scramble Decode`, `פיענוח`, `Scramble Decode — random Hebrew letters and symbols flicker in place of the word and lock into the real letters one by one, from right to left; solved letters turn yellow (#FFE500).`, `a near-black card`],
+          [`fill`, `מילוי`, `Liquid Fill`, `מילוי`, `Liquid Fill — the word starts as an outline only and fills with solid color from the bottom up, like liquid rising.`, `a bright yellow card (#FFE500) with black text`],
+          [`depth`, `תלת מימד`, `3D Extrude`, `עומק`, `3D Extrude — the word tilts in from a 3D angle and grows a deep stacked extrusion of darker copies behind it.`, `a near-black card with yellow (#FFE500) text`],
+          [`bounce`, `קפיצה`, `Blur Bounce`, `קפיצה`, `Blur Bounce — each letter falls from above, blurred and rotated, and bounces into place, one after another starting from the right.`, `a near-black card with yellow (#FFE500) text`],
+          [`marker`, `מרקר`, `Marker Highlight`, `הדגשה`, `Marker Highlight — a yellow marker stroke is drawn behind the word from right to left.`, `an off-white card (#F3F0E8) with black text`],
+          [`flip`, `היפוך`, `Letter Flip`, `היפוך`, `Letter Flip — each letter flips down into place on its X axis in 3D, one after another starting from the right.`, `an off-white card (#F3F0E8) with black text`],
+          [`wave`, `גל`, `Sine Wave`, `טקסט גלי`, `Sine Wave — the letters ride a wave up and down, each a little after the one before, alternating white and yellow (#FFE500).`, `a near-black card`],
+          [`split`, `חיתוך`, `Split Reveal`, `חיתוך`, `Split Reveal — the word is cut horizontally: the top half slides up, the bottom half slides down, and a small black label with yellow text "חשיפה" pops out of the gap.`, `a bright yellow card (#FFE500) with black text`],
+          [`count`, `מונה`, `Number Count-up`, `10,000`, `Number Count-up — a big number counts up fast from 0 to 10,000 (left to right, with commas), the word "עוקבים" sits under it, and a yellow "+" pops at the end.`, `a near-black card with white numbers`],
+          [`strike`, `קו מחיקה`, `Strike Rotate`, `זול ← פרימיום`, `Strike Rotate — the gray word "זול" gets crossed out by a yellow line drawn from right to left, falls away rotating, and the yellow word "פרימיום" rotates in.`, `a near-black card`],
+          [`stagger`, `מילה אחרי מילה`, `Word Stagger`, `תנו לזה לקפוץ.`, `Word Stagger — the words rise in one by one starting from the right, and the last word gets a yellow highlight box behind it.`, `an off-white card (#F3F0E8) with black text`],
+          [`codebox`, `קוד ומרקר`, `Decode Marker`, `קוד`, `Decode Marker — the word decodes from random letters, then a black box sweeps in behind it from the right and the text turns yellow.`, `a bright yellow card (#FFE500) with black text`],
+          [`squiggle`, `קו גלי`, `Rise Squiggle`, `ליצור`, `Rise Squiggle — the word rises in from below and a hand-drawn yellow squiggle draws itself underneath, from right to left.`, `a near-black card with white text`],
+          [`tracking`, `ריווח`, `Tracking Expand`, `מרחב`, `Tracking Expand — the letters spread apart from the center and a black underline grows under them.`, `an off-white card (#F3F0E8) with black text`],
+          [`blur`, `פוקוס`, `Blur In`, `פוקוס`, `Blur In — the word comes in very blurred and spread out, and pulls together into sharp focus.`, `a near-black card with white text`],
+          [`type`, `מכונת כתיבה`, `Typewriter`, `שלום, עולם`, `Typewriter — the text types in letter by letter with a blinking yellow cursor at its left end.`, `a near-black card with white text`],
+          [`fadeup`, `כניסה רכה`, `Fade Up`, `פשוט`, `Fade Up — the word fades up from below, from gray to black, and an underline draws in from the right.`, `an off-white card (#F3F0E8) with black text`],
+          [`outline`, `קו מתאר`, `Outline Extrude`, `עולים רמה`, `Outline Extrude — the text appears as a thin yellow outline, fills in, and grows a short 3D extrusion behind it.`, `a near-black card with yellow (#FFE500) text`],
+        ].map(([id, name, en, text, anim, bg], i) => (
+          <div key={id} className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+            <video src={`/guides/hebrew-text-animations/${id}.mp4`} poster={`/guides/hebrew-text-animations/poster-${id}.jpg`} autoPlay muted loop playsInline preload="metadata" className="w-full bg-black" />
+            <div className="px-4 py-3">
+              <p className="text-orci-cyan font-bold text-lg text-center mb-1">{i + 1}. {name}</p>
+              <p className="text-sm text-slate-400 text-center mb-2" dir="ltr">{en}</p>
+              <CopyPrompt prompt={`TEXT (Hebrew): ${text}\nANIMATION: ${anim}\nBACKGROUND: ${bg}`} />
+              <p className="text-center text-sm mt-2"><a href={`/guides/hebrew-text-animations/code/${id}.html`} target="_blank" rel="noopener noreferrer" className="text-orci-cyan font-bold underline">פתחו את הקוד המוכן ↗</a></p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Tips */}
+    <div className="cap-card bg-orci-cyan/5 border border-orci-cyan/30">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        ⚡ טיפים לעברית
+      </h2>
+      <ul className="list-none space-y-3 mb-2">
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="pr-4 block">בדקנו את הפרומפט על 3 טקסטים אחרים: "שבת שלום" בקפיצה, "מבצע" בפיענוח ו"ברוכים הבאים" במכונת כתיבה. <span className="text-orci-cyan font-bold">3 מתוך 3 עבדו בניסיון הראשון</span>: האותיות נכנסו מימין לשמאל, והאותיות הסופיות (ם, ע) נשארו במקום.</span></li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="pr-4 block">יצאו לכם אותיות הפוכות? כותבים לו: <span className="text-orci-cyan font-bold">"the letters are reversed — keep the text in reading order, one span per letter"</span>. ככה מתקנים כל דבר, במשפט אחד.</span></li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="pr-4 block">גופן עבה (Heebo 900 או Rubik 900) נראה הכי טוב. גופן דק נעלם באנימציות מהירות כמו גליץ' ובום.</span></li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="pr-4 block">מספרים, אחוזים ומילים באנגלית בתוך משפט בעברית: מבקשים <span className="text-orci-cyan font-bold">"keep numbers left to right"</span>, כמו במונה.</span></li>
+      </ul>
+    </div>
+
+    {/* Related guides */}
+    <div className="cap-card">
+      <div className="text-lg text-slate-300 leading-relaxed">
+        עובדים עם Claude Code? אפשר לרנדר את האנימציות ישר על הצילום שלכם, כמו ב-<a href="/guides/claude-code-video-effects" className="text-orci-cyan font-bold underline">16 אפקטי וידאו עם Claude Code</a>. ואם בא לכם סרטון אנימציה שלם, יש את <a href="/guides/claude-animation-styles" className="text-orci-cyan font-bold underline">10 סגנונות אנימציה ב-Claude</a>.
+      </div>
+    </div>
+
+    {/* Key Takeaway */}
+    <div className="cap-card bg-orci-cyan/5">
+      <div className="text-center">
+        <h3 className="text-2xl md:text-3xl font-bold mb-4 text-orci-cyan">
+          💡 המסר המרכזי
+        </h3>
+        <div className="text-xl md:text-2xl text-slate-300 leading-relaxed mb-4">
+          <span className="text-orci-cyan font-bold">אנימציית טקסט טובה היא קוד, לא תוכנה.</span>
+        </div>
+        <div className="text-lg text-slate-300">
+          שורה אחת מתארת את התנועה, ו-Claude כותב את השאר. בעברית רק צריך להגיד לו שהאותיות זורמות מימין לשמאל.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+{/* CTA Section */}
+<section className="cap-section cap-section-teal">
+  <div className="max-w-4xl mx-auto px-6">
+    <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 md:p-12 text-center shadow-2xl">
+      <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">
+        רוצים להישאר מעודכנים?
+      </h2>
+      <div className="text-gray-300 mb-6 text-lg">
+        הצטרפו לקבוצת הווטסאפ של Orci AI: מדריכים חדשים כל שבוע
+      </div>
+      <a href="https://chat.whatsapp.com/FWfA1JK4NQ93apZAFNOB3n?s=cl&p=i&ilr=0" target="_blank" rel="noopener noreferrer" className="cap-btn cap-btn-primary inline-flex">
+        הצטרפו לקבוצה
+      </a>
+    </div>
+  </div>
+</section>
+
+<Footer />
+
+</div>
