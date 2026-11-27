@@ -1,0 +1,316 @@
+import Image from 'next/image'
+import { CopyPrompt } from '@/components/ui/CopyPrompt'
+import { Footer } from '@/components/layout/Footer'
+
+export const metadata = {
+  title: '20 אפקטים ש-Claude Code יכול להכין עבורכם | Orci AI',
+  description: '20 אפקטי וידאו לריל, מפריים מנגה ושורת כפילים ועד שטר כסף ונעלם ברוח, שנכתבים בקוד עם Claude Code ו-HyperFrames ורצים על הצילום שלכם. פרומפט מוכן לכל אחד.',
+}
+
+<div className="min-h-screen">
+
+{/* Hero Section */}
+<section className="cap-section cap-section-teal">
+  <div className="max-w-7xl mx-auto px-6">
+    <div className="cap-card text-center">
+      <h1 className="cap-hero-title mb-6 text-orci-cyan">
+        20 אפקטים <span className="whitespace-nowrap">ש-Claude Code</span> יכול להכין עבורכם
+      </h1>
+      <div className="text-xl md:text-2xl text-slate-300 leading-relaxed mb-6">
+        אפקט אחד בכל שנייה, כולם על טייק אחד שלי מהבית. כל אפקט נכתב בקוד ונבנה על המחשב, בלי אפטר אפקטס. הנה הפרומפט לכל אחד מה-20.
+      </div>
+
+      {/* Tools Badges */}
+      <div className="flex flex-wrap gap-3 justify-center">
+        <span className="cap-badge text-sm">🤖 Claude Code</span>
+        <span className="cap-badge text-sm">🎬 HyperFrames</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Main Content */}
+<article className="cap-section cap-section-white">
+  <div className="max-w-4xl mx-auto px-6 space-y-8">
+
+    {/* The reel */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        הסרטון
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        20 אפקטים ב-25 שניות, על צילום אחד מאותו כיסא. <span className="text-orci-cyan font-bold">Claude Code</span> (הגרסה של Claude שעובדת ישירות על המחשב) כתב את הקוד של כל אפקט, ו-<span className="text-orci-cyan font-bold">HyperFrames</span>, כלי חינמי, הפך את הקוד לקובץ וידאו.
+      </div>
+      <div className="my-8 max-w-sm mx-auto">
+        <video src="/guides/claude-code-20-effects/reel.mp4" poster="/guides/claude-code-20-effects/poster-reel.jpg" controls playsInline preload="none" className="w-full rounded-2xl bg-black" />
+        <p className="text-center text-sm text-orci-cyan font-bold mt-2">הסרטון המלא</p>
+      </div>
+    </div>
+
+    {/* What you need */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        לפני הכל: מה צריך
+      </h2>
+      <ul className="list-none space-y-3 mb-6">
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">Claude Code</span>: נכלל במנוי של Claude. אפשר באפליקציה של Claude למחשב, או בטרמינל.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">Node.js 22 ומעלה ו-ffmpeg</span>: HyperFrames צריך אותם. לא צריך להתקין לבד, Claude בודק ומתקין מה שחסר.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">סרטון שלכם</span>: מצלמה קבועה, אתם במרכז הפריים. מצלמת טלפון מספיקה.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">פריים של החדר בלי אתכם</span>: כמה אפקטים (גוף קוד, חיתוך להב, דולי זום, נעלם ברוח) צריכים לראות את החדר מאחוריכם. צלמו שנייה של החדר ריק מאותה זווית.</li>
+      </ul>
+      <div className="rounded-xl border border-orci-cyan/40 bg-orci-cyan/5 p-5 mt-6">
+        <div className="text-lg text-slate-300 leading-relaxed">
+          <span className="text-orci-cyan font-bold">כמה זה עולה:</span> מעבר למנוי של Claude, כלום. HyperFrames חינמי בקוד פתוח, והרינדור והחיתוך מהרקע רצים על המחשב שלכם.
+        </div>
+      </div>
+    </div>
+
+    {/* Step 1 */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 1: פותחים פרויקט מהסרטון
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        שמים בתיקייה את הסרטון ואת הפריים של החדר הריק, פותחים את התיקייה ב-Claude Code ומדביקים:
+      </div>
+      <CopyPrompt prompt="תתקין את HyperFrames ותפתח פרויקט אנכי 1080 על 1920 מהסרטון שלי me.mp4. תחתוך אותי מהרקע עם hyperframes remove-background ותשמור את המסכה, ותשתמש ב-room.jpg כרקע של החדר בלי הדמות. כל שנייה בסרטון תהיה אפקט אחר, ואני אגיד לך מה לשים בכל שנייה." />
+      <div className="text-lg text-slate-300 leading-relaxed mb-4 mt-4">
+        מכאן מוסיפים אפקט אחרי אפקט. בכל פרומפט כותבים באיזו שנייה הוא קורה ("משנייה 3 עד 4"), ואחרי כמה אפקטים מבקשים snapshot ובודקים את הפריימים.
+      </div>
+    </div>
+
+    {/* Step 2: the 20 effects */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 2: 20 האפקטים
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        לפי הסדר בריל. כל תמונה היא פריים מתוך האפקט, על הצילום שלי.
+      </div>
+
+      <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx01.jpg" alt="פריים מנגה: הדמות בשחור-לבן בניגודיות קיצונית על רקע לבן" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">01 · פריים מנגה</p>
+            <CopyPrompt prompt="בשנייה הזאת תהפוך את הפריים לפריים מנגה: רקע לבן, אותי בשחור-לבן בניגודיות קיצונית (רק המסכה שלי, grayscale ו-contrast חזק), 90 קווי מהירות שחורים שיוצאים מהראש שלי לכל הכיוונים, והמילה 'בּוּם!' ענקית בלבן עם קו מתאר שחור עבה מתחת לפנים. הדמות נכנסת בזום קטן מ-112% ל-100%, וה'בּוּם!' קופץ פנימה 0.1 שנייה אחריה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx02.jpg" alt="שורת כפילים: ארבעה עותקים של הדמות בצדדים" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">02 · שורת כפילים</p>
+            <CopyPrompt prompt="בשנייה הזאת ארבעה עותקים שלי יוצאים מאחוריי לצדדים: שלושה ימינה ואחד שמאלה, כל אחד קצת יותר קטן וכהה מהקודם. כל עותק הוא המסכה שלי מנקודה אחרת בסרטון, כדי שלא יזוזו בדיוק כמוני. הם מחליקים החוצה תוך שליש שנייה ונעלמים בסוף השנייה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx03.jpg" alt="סמן חי: סמן עכבר מסמן את הראש עם מידות" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">03 · סמן חי</p>
+            <CopyPrompt prompt="בשנייה הזאת סמן עכבר עם תווית 'Claude' נכנס מהפינה ומותח מלבן בחירה זהוב סביב הראש והכתפיים שלי, כמו בתוכנת עיצוב. על המלבן ידיות לבנות בפינות, ומעליו תווית שמראה את הרוחב והגובה בפיקסלים ומתעדכנת תוך כדי המתיחה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx04.jpg" alt="חוגת ימים: שעון ענק עם ימות השבוע מאחורי הדמות" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">04 · חוגת ימים</p>
+            <CopyPrompt prompt="בשנייה הזאת תכניס מאחוריי חוגה ענקית בצבע קרם, כמו שעון, עם המספרים 1 עד 12, שנתות וימות השבוע בעברית באותיות נטויות. היא נחשפת בסיבוב (מסכת conic שנפתחת 360 מעלות), מסתובבת לאט, ומחוג ירוק מסתובב עליה. אני נשאר מקדימה בעזרת המסכה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx05.jpg" alt="מקלדת חכמה: מקלדת אייפון בעברית שמקלידה ומציעה מילים" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">05 · מקלדת חכמה</p>
+            <CopyPrompt prompt="בשנייה הזאת מקלדת אייפון בעברית עולה מלמטה. בשדה הטקסט מוקלד 'מקלדת חכמה' אות אחרי אות, כל מקש שנלחץ קופץ למעלה בבועה, ושורת ההצעות מעל המקלדת מתחלפת לפי מה שנכתב (מקלדת / מקלחת / מקל ואחר כך חכמה / חדשה). בסוף השנייה היא יורדת חזרה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx06.jpg" alt="טבעת אותיות: מילים מסתובבות סביב הראש" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">06 · טבעת אותיות</p>
+            <CopyPrompt prompt="בשנייה הזאת המילים 'טבעת אותיות' מסתובבות סביב הראש שלי בטבעת תלת-ממדית. אותיות שעוברות מאחוריי מוסתרות מאחורי הראש (בשכבה מתחת למסכה) ושקופות יותר, ואותיות שעוברות מקדימה עולות מעליי וגדולות יותר. פונט סריף עבה בלבן עם צל." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx07.jpg" alt="גוף קוד: הדמות בנויה מתווים של קוד" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">07 · גוף קוד</p>
+            <CopyPrompt prompt="בשנייה הזאת תהפוך אותי לקוד: תצייר את המסכה שלי על canvas כרשת של תווים במונו (שורה של JavaScript שחוזרת על עצמה), כשהצבע של כל תו נלקח מהפיקסל שמתחתיו. התווים מופיעים מלמעלה למטה ומתחלפים כל הזמן, ומאחוריי החדר הריק בלי הדמות." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx08.jpg" alt="קיר פוסטים: הקאברים של הרילס ממלאים קיר מאחורי הדמות" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">08 · קיר פוסטים</p>
+            <CopyPrompt prompt="בשנייה הזאת קיר של קאברים מהרילס שלי (התיקייה covers) מתמלא מאחוריי שורה אחרי שורה, 9 בכל שורה, עם מונה שסופר כמה פוסטים כבר עלו. אני נשאר מקדימה בעזרת המסכה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx09.jpg" alt="צלילה לאות: הסרטון נראה דרך מילה ענקית" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">09 · צלילה לאות</p>
+            <CopyPrompt prompt="בשנייה הזאת הסרטון נראה רק דרך המילה 'לאות' בפונט סריף ענק (clip-path של טקסט SVG) על רקע קרם. האותיות מופיעות אחת אחרי השנייה, ואז המצלמה צוללת לתוך אחת האותיות בזום של פי 7 עד שהסרטון שוב ממלא את כל המסך." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx10.jpg" alt="פיצוץ שכבות: הפריים מתפרק לשכבות בתלת-ממד" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">10 · פיצוץ שכבות</p>
+            <CopyPrompt prompt="בשנייה הזאת תפרק את הפריים לשכבות שמתרחקות זו מזו בתלת-ממד: החדר הריק, אני (המסכה), הרשימה, הכותרת וגל קול. כל הסצנה מסתובבת בזווית (rotateY ‎-38, rotateX 18) כך שרואים את העומק, על כל שכבה תווית קטנה בשמה, ובסוף השנייה הכול חוזר להיות פריים אחד שטוח." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx11.jpg" alt="מילים בעיפרון: כתב יד אדום על דף מחברת" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">11 · מילים בעיפרון</p>
+            <CopyPrompt prompt="בשנייה הזאת הרקע מאחוריי הופך לדף מחברת עם שורות כחולות, והמילים 'בעיפרון' נכתבות עליו בקו אדום כאילו ביד (stroke-dashoffset של SVG), עם קו תחתון בסוף. אני נשאר מקדימה בעזרת המסכה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx12.jpg" alt="חיתוך להב: הפריים נחתך באלכסון" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">12 · חיתוך להב</p>
+            <CopyPrompt prompt="בשנייה הזאת פס אור לבן חותך את המסך באלכסון. הפריים נפרד לשני חלקים לאורך החתך: החלק העליון זז קצת למעלה ושמאלה, והתחתון למטה וימינה, ובין שניהם רואים את החדר. אחרי חצי שנייה שני החלקים מתחברים בחזרה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx13.jpg" alt="ערימה על הראש: תוויות נופלות ונערמות על הראש" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">13 · ערימה על הראש</p>
+            <CopyPrompt prompt="בשנייה הזאת חמש תוויות עם שמות של אפקטים קודמים נופלות מלמעלה ונערמות על הראש שלי אחת על השנייה, עם קפיצה קטנה בנחיתה וכל אחת עקומה קצת. בסוף השנייה הן עפות למעלה ונעלמות." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx14.jpg" alt="פוקוס נודד: הרקע מטושטש והדמות חדה" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">14 · פוקוס נודד</p>
+            <CopyPrompt prompt="בשנייה הזאת פוקוס נודד: הרקע מאחוריי מיטשטש חזק (blur של 16 פיקסלים), חוזר קצת, ואז חוזר להיות חד, בזמן שאני נשאר חד כל הזמן בעזרת המסכה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx15.jpg" alt="שטר כסף: הפנים חרוטות על שטר" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">15 · שטר כסף</p>
+            <CopyPrompt prompt="בשנייה הזאת המסך הופך לשטר כסף ירוק-קרם עם מסגרת כפולה ומספרים סידוריים באדום. באמצע אליפסה עם הפנים שלי כתחריט: תצייר את הפריים על canvas בקווים אופקיים שהעובי שלהם לפי הבהירות. מתחת מספר שעולה מ-0 ל-20, והכיתוב 'עשרים אפקטים'." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx16.jpg" alt="הודעה קולית: בועת הודעה קולית שמתנגנת" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">16 · הודעה קולית</p>
+            <CopyPrompt prompt="בשנייה הזאת בועה של הודעה קולית קופצת למעלה מימין: כפתור פליי ירוק, גל קול של 34 פסים שמתמלא בירוק לפי ההתקדמות, וטיימר. אחרי חצי שנייה מופיעה תווית 'נשלח'." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx17.jpg" alt="דולי זום: החדר נמשך פנימה והדמות באותו גודל" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">17 · דולי זום</p>
+            <CopyPrompt prompt="בשנייה הזאת דולי זום: החדר הריק מאחוריי מתקרב מ-100% ל-142% סביב הראש שלי, ואני נשאר באותו גודל בדיוק מעליו בעזרת המסכה. ככה נראה כאילו העולם זז ואני עומד במקום." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx18.jpg" alt="שער עיתון: הדמות בעמוד הראשון" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">18 · שער עיתון</p>
+            <CopyPrompt prompt="בשנייה הזאת המסך הופך לעמוד ראשון של עיתון: שם עיתון, שורת תאריך, כותרת ענקית '20 אפקטי וידאו', שורת משנה, שני טורים של טקסט, ובאמצע תמונה שלי בהדפסת נקודות (halftone על canvas, נקודה לפי הבהירות) עם כיתוב מתחת. העמוד נכנס מלמטה בזווית קטנה." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx19.jpg" alt="קריעת נייר: העיתון נקרע לשניים" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">19 · קריעת נייר</p>
+            <CopyPrompt prompt="מיד אחרי שער העיתון תקרע אותו לשניים לאורך קו משונן באמצע (clip-path עם נקודות אקראיות). החצי השמאלי עף שמאלה והחצי הימני ימינה, כל אחד מסתובב קצת, ומאחוריהם חוזר הסרטון." />
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-code-20-effects/fx20.jpg" alt="נעלם ברוח: הדמות מתפוררת לאבק" width={600} height={833} className="w-full h-auto" />
+          <div className="p-4">
+            <p className="text-orci-cyan font-bold text-lg mb-2">20 · נעלם ברוח</p>
+            <CopyPrompt prompt="בסוף הסרטון אני נעלם ברוח: מסכה שנסחפת משמאל לימין מעלימה אותי, פילטר SVG (feTurbulence ו-feDisplacementMap) מעוות את הקצה, ו-170 חלקיקי אבק בצבעי עור וחולצה עפים ימינה ולמעלה ודוהים. מאחוריי נשאר החדר הריק." />
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    {/* Step 3: list + CTA */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 3: הרשימה בצד והתגובה שנופלת
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        לאורך כל הריל יש בצד רשימה של כל האפקטים, והאפקט שרץ עכשיו מסומן. באמצע יש עצירה אחת: המילה נופלת לתוך שורת תגובה של אינסטגרם.
+      </div>
+      <CopyPrompt prompt="תוסיף בצד שמאל רשימה ירוקה של כל 20 האפקטים עם מונה 'NN / 20'. האפקט שרץ עכשיו מסומן ברקע קרם, אלה שעוד לא הגיעו שקופים למחצה. בתחתית פס '+ 16 אפקטים נוספים'. כשיש אפקט שממלא את כל המסך, הרשימה נעלמת וחוזרת אחריו." />
+      <div className="mt-4" />
+      <CopyPrompt prompt="בשנייה 8 שורת תגובה של אינסטגרם עולה למעלה, והמילה 'קסם' נופלת לתוכה מלמעלה ונשלחת. אחר כך מופיעה תגובה נעוצה שלי 'תגיבו קסם ותקבלו את כל הפרומפטים' ותגובה של צופה 'קסם', ולמטה שני פסים לבנים עם הטקסט. הכול בתוך האזור הבטוח, בין גובה 310 ל-1240." />
+    </div>
+
+    {/* More effects */}
+    <div className="cap-card border-2 border-orci-cyan">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        + 16 אפקטים נוספים
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        רוצים עוד? במדריך הקודם יש 16 אפקטים נוספים עם פרומפט לכל אחד: שבירת מסגרת, גרין סקרין, מסלול, ורטיגו, מוקאפ טלפון ועוד.
+      </div>
+      <a href="/guides/claude-code-video-effects" className="cap-btn cap-btn-primary inline-flex">ל-16 האפקטים הנוספים ←</a>
+    </div>
+
+    {/* Tips */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        מה למדתי בדרך
+      </h2>
+      <ul className="list-none space-y-3 mb-6">
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">המסכה מהטייק הסופי</span>: אם משנים את הסרטון (סנכרון שפתיים, חיתוך), חותכים את המסכה מחדש מהגרסה הסופית. אחרת הפה במסכה זז אחרת מהפה בסרטון.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">אפקטים על canvas</span> (גוף קוד, שטר, עיתון): ברינדור HyperFrames מחליף את הווידאו בתמונות. מבקשים מ-Claude: "תוודא שה-canvas קורא את הפריים שהרינדור מזריק".</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">טקסט בתוך האזור הבטוח</span>: בפיד אינסטגרם חותך את החלק העליון, ולמטה הכיתוב מכסה. שמים כותרות ו-CTA בין גובה 310 ל-1240 פיקסלים.</li>
+      </ul>
+    </div>
+
+    {/* Result Card */}
+    <div className="cap-card border-2 border-orci-cyan">
+      <div className="text-center">
+        <div className="text-6xl mb-6">🔥</div>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-orci-cyan">
+          התוצאה
+        </h2>
+        <div className="text-xl md:text-2xl text-slate-300 leading-relaxed mb-4">
+          ריל של 25 שניות עם <span className="text-orci-cyan font-bold">20 אפקטים</span> על הצילום שלכם, אחד בכל שנייה. הכול נכתב בקוד ורונדר על המחשב.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+{/* CTA Section */}
+<section className="cap-section cap-section-teal">
+  <div className="max-w-4xl mx-auto px-6">
+    <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 md:p-12 text-center shadow-2xl">
+      <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">
+        רוצים להישאר מעודכנים?
+      </h2>
+      <div className="text-gray-300 mb-6 text-lg">
+        הצטרפו לקבוצת הווטסאפ של Orci AI: מדריכים חדשים כל שבוע
+      </div>
+      <a
+        href="https://chat.whatsapp.com/FWfA1JK4NQ93apZAFNOB3n?s=cl&p=i&ilr=0"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="cap-btn cap-btn-primary inline-flex"
+      >
+        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        הצטרפו לקבוצה
+      </a>
+    </div>
+  </div>
+</section>
+
+<Footer />
+
+</div>

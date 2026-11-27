@@ -15,6 +15,19 @@ export interface GuideData {
 
 export const GUIDES: GuideData[] = [
   {
+    id: 'claude-code-20-effects',
+    title: '20 אפקטים ש-Claude Code יכול להכין עבורכם',
+    description: '20 אפקטי וידאו לריל, מפריים מנגה ושורת כפילים ועד שטר כסף ונעלם ברוח, שנכתבים בקוד עם Claude Code ו-HyperFrames ורצים על הצילום שלכם',
+    summary: 'אפקט אחד בכל שנייה, על טייק אחד מהבית: פריים מנגה, שורת כפילים, טבעת אותיות, גוף קוד, פיצוץ שכבות, שטר כסף, שער עיתון, נעלם ברוח ועוד 12. Claude Code כותב כל אפקט בקוד ו-HyperFrames מרנדר אותו על המחשב, בלי אפטר אפקטס. במדריך פרומפט מוכן לכל אחד מה-20, הרשימה בצד והתגובה שנופלת, וקישור ל-16 אפקטים נוספים.',
+    image: '/guides/guide-claude-code-20-effects.png',
+    href: '/guides/claude-code-20-effects',
+    category: 'יצירת תוכן',
+    popular: false,
+    isNew: true,
+    date: '2026-11-27',
+    free: false,
+  },
+  {
     id: 'hebrew-text-animations',
     title: '20 אנימציות טקסט בעברית',
     description: '20 אנימציות טקסט שעובדות בעברית מימין לשמאל, מבום וגליץ\' ועד מכונת כתיבה, עם פרומפט ל-Claude והקוד המוכן של כל אחת',
