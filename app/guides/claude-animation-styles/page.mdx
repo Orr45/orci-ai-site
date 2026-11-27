@@ -3,8 +3,8 @@ import { CopyPrompt } from '@/components/ui/CopyPrompt'
 import { Footer } from '@/components/layout/Footer'
 
 export const metadata = {
-  title: '10 סגנונות אנימציה ב-Claude | Orci AI',
-  description: 'פרומפט אחד ל-Claude שבונה אנימציה שלמה בקוד. משנים שורה אחת ומקבלים סגנון אחר: פיקסל ארט, גיר על לוח, לגו, קומיקס, PS2 ועוד.',
+  title: '27 סגנונות אנימציה ב-Claude | Orci AI',
+  description: 'פרומפט אחד ל-Claude שבונה אנימציה שלמה בקוד. משנים שורה אחת ומקבלים סגנון אחר: פיקסל ארט, גיר על לוח, לגו, פלסטלינה, תיאטרון בובות, אוריגמי ועוד. שני סיפורים, 27 סגנונות.',
 }
 
 <div className="min-h-screen">
@@ -14,15 +14,20 @@ export const metadata = {
   <div className="max-w-7xl mx-auto px-6">
     <div className="cap-card text-center">
       <h1 className="cap-hero-title mb-6 text-orci-cyan">
-        10 סגנונות אנימציה ב-Claude
+        27 סגנונות אנימציה ב-Claude
       </h1>
       <div className="text-xl md:text-2xl text-slate-300 leading-relaxed mb-6">
         פרומפט אחד, משנים בו שורה אחת, ומקבלים אנימציה שלמה בסגנון אחר. בלי תוכנת אנימציה ובלי מחולל וידאו.
       </div>
+      <div className="text-lg text-slate-300 leading-relaxed mb-6">
+        <a href="#part1" className="text-orci-cyan font-bold underline">חלק 1: אוטו שעף מעל הפקק (10 סגנונות)</a>
+        <span className="mx-2">·</span>
+        <a href="#moon" className="text-orci-cyan font-bold underline">חלק 2: נחיתה על הירח (17 סגנונות)</a>
+      </div>
       <div className="flex flex-wrap gap-3 justify-center">
         <span className="cap-badge text-sm">🤖 Claude</span>
         <span className="cap-badge text-sm">💻 נכתב בקוד</span>
-        <span className="cap-badge text-sm">🎨 10 סגנונות</span>
+        <span className="cap-badge text-sm">🎨 27 סגנונות</span>
       </div>
     </div>
   </div>
@@ -46,20 +51,20 @@ export const metadata = {
         איך זה עובד
       </h2>
       <div className="text-lg text-slate-300 leading-relaxed mb-4">
-        זה לא מחולל וידאו. <span className="text-orci-cyan font-bold">Claude כותב את כל האנימציה בקוד</span>, בקובץ HTML אחד, ומציג אותה בחלון ליד הצ'אט. כל 10 האנימציות כאן יצאו מאותו פרומפט, ושונתה בו רק שורת הסגנון.
+        זה לא מחולל וידאו. <span className="text-orci-cyan font-bold">Claude כותב את כל האנימציה בקוד</span>, בקובץ HTML אחד, ומציג אותה בחלון ליד הצ'אט. בכל חלק, כל האנימציות יצאו מאותו פרומפט, ושונתה בו רק שורת הסגנון.
       </div>
       <ul className="list-none space-y-3 mb-6">
         <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">1.</span><span className="pr-4 block">פותחים צ'אט חדש ב-<span className="text-orci-cyan font-bold">Claude</span> (באתר או באפליקציה).</span></li>
-        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">2.</span><span className="pr-4 block">מדביקים את הפרומפט, ומשנים בו שתי שורות: <span className="text-orci-cyan font-bold">STORY</span> (הסיפור במשפט אחד, אפשר גם בעברית) ו-<span className="text-orci-cyan font-bold">STYLE</span> (אחת מ-10 השורות למטה). רוצים כיתוב אחר? משנים גם את CAPTION.</span></li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">2.</span><span className="pr-4 block">מדביקים את הפרומפט, ומשנים בו שתי שורות: <span className="text-orci-cyan font-bold">STORY</span> (הסיפור במשפט אחד, אפשר גם בעברית) ו-<span className="text-orci-cyan font-bold">STYLE</span> (אחת משורות הסגנון למטה). רוצים כיתוב אחר? משנים גם את CAPTION.</span></li>
         <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">3.</span><span className="pr-4 block">Claude בונה את האנימציה, 8 שניות בלופ, בפורמט של רילס.</span></li>
         <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">4.</span><span className="pr-4 block">מקליטים: לוחצים על כפתור <span className="text-orci-cyan font-bold">⏺ Record</span> שבאנימציה, והיא יורדת כקובץ וידאו. אם ההורדה לא עובדת מתוך החלון של Claude, מורידים את קובץ ה-HTML, פותחים אותו בכרום ולוחצים שם. אפשר גם פשוט להקליט את המסך.</span></li>
       </ul>
     </div>
 
     {/* Step 1: the prompt */}
-    <div className="cap-card">
+    <div id="part1" className="cap-card scroll-mt-24">
       <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
-        שלב 1: הפרומפט
+        חלק 1, שלב 1: הפרומפט
       </h2>
       <div className="text-lg text-slate-300 leading-relaxed mb-4">
         הוא כבר מוכן עם הסיפור שלנו (אוטו שעף מעל הפקק באיילון) ועם סגנון הפיקסל ארט, כדי שתוכלו לנסות אותו כמו שהוא.
@@ -92,7 +97,7 @@ Return only the complete HTML file.`} />
     {/* Step 2: the 10 styles */}
     <div className="cap-card">
       <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
-        שלב 2: מחליפים את שורת הסגנון
+        חלק 1, שלב 2: מחליפים את שורת הסגנון
       </h2>
       <div className="text-lg text-slate-300 leading-relaxed mb-4">
         מעתיקים שורה אחת ומדביקים אותה במקום השורה שמתחילה ב-<span className="text-orci-cyan font-bold">STYLE:</span>. כל סרטון כאן הוא התוצאה האמיתית של השורה שמתחתיו.
@@ -121,6 +126,85 @@ Return only the complete HTML file.`} />
       </div>
     </div>
 
+    {/* Part 2: the moon */}
+    <div id="moon" className="cap-card scroll-mt-24">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        חלק 2: נחיתה על הירח, 17 סגנונות
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        אותה שיטה, סיפור חדש: <span className="text-orci-cyan font-bold">רכב נחיתה יורד על הירח</span>, נוגע בקרקע, ועננת אבק עולה. כל 17 האנימציות כאן יצאו מהפרומפט הזה, ושונתה בו רק שורת הסגנון. גם שאר הטקסט בסצנה (שלטים, מונים, תוויות) יוצא בעברית.
+      </div>
+      <div className="my-6 max-w-sm mx-auto">
+        <video src="/guides/claude-animation-styles/moon/reel.mp4" poster="/guides/claude-animation-styles/moon/poster-reel.jpg" controls playsInline preload="none" className="w-full rounded-2xl bg-black" />
+        <p className="text-center text-sm text-orci-cyan font-bold mt-2">הסרטון של חלק 2</p>
+      </div>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        הפרומפט מוכן עם סיפור הירח ועם סגנון הפלסטלינה. מחליפים את שורת <span className="text-orci-cyan font-bold">STYLE:</span> באחת מ-17 השורות למטה.
+      </div>
+      <details className="my-6">
+        <summary className="cursor-pointer text-orci-cyan font-bold text-lg mb-3 list-none">
+          📋 לחצו לצפייה בפרומפט של הירח
+        </summary>
+        <CopyPrompt prompt={`You are a motion designer who animates in code. Build ONE self-contained HTML file: a vertical 9:16 animated scene (1080×1920), 8 seconds long, that loops.
+
+STORY: A lunar landing module (the classic four-legged Moon lander, gold foil base, white top) descends toward the surface of the Moon, engine flame firing, Earth hanging in the black sky. It slows down, touches down softly, and a puff of moon dust blows out from under it.
+STYLE: Stop-Motion Clay — claymation: everything sculpted from plasticine, visible fingerprints and soft rounded shapes, slight wobble, animated on twos like a real stop-motion film.
+CAPTION (Hebrew, appears at the touchdown): נחתנו על הירח
+
+RULES
+1. Beats: setup 0–2s, the moment 2–5s, payoff 5–8s. Something moves on screen at every moment. The last frame matches the first so it loops cleanly.
+2. Commit 100% to the STYLE: palette, line quality, texture, lighting, typography and the way things move. Someone should name the style from one frame.
+   The hero of the STORY is big (at least a third of the frame width) and is always the clear focus.
+3. Draw everything in code on ONE <canvas> of 1080×1920 (Canvas 2D, or Three.js from a CDN for 3D styles). No external images.
+4. The caption is big, bold and readable, right-to-left, with a Hebrew font from Google Fonts (Heebo or Rubik), styled to match the STYLE. Any other text in the scene is also in Hebrew.
+5. Keep everything important between y 250 and y 1600 and x 90–990 (the Reels UI covers the edges).
+6. All motion is computed from the time t inside one function seek(t) (no setTimeout, no CSS transitions, no random values that change between frames; seed any randomness). requestAnimationFrame calls seek(t) in a loop. Expose window.seek = seek so it can be rendered frame by frame.
+7. The canvas scales to fit the browser window and keeps 9:16, centered on black.
+8. Add a small "⏺ Record" button: it records exactly one loop of the canvas (canvas.captureStream + MediaRecorder, 30fps), downloads it as a video file, and hides itself while recording.
+
+Return only the complete HTML file.`} />
+      </details>
+    </div>
+
+    {/* Part 2: the 17 styles */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        חלק 2: 17 שורות הסגנון
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        מעתיקים שורה אחת ומדביקים אותה במקום השורה שמתחילה ב-<span className="text-orci-cyan font-bold">STYLE:</span>. כל סרטון כאן הוא התוצאה האמיתית של השורה שמתחתיו.
+      </div>
+      <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {[
+          ['dark-pixel-grunge', 'פיקסל אפל', 'Dark Pixel Grunge — chunky pixels in a dark murky green palette, a dim spotlight cone from above, dirty grunge texture and scanlines, gritty pixel ground.'],
+          ['stick-figure', 'סטיקמן', 'Stick Figure Story — thin black hand-drawn lines on cream paper, a wobbly doodle lander, tiny handwritten labels, lots of empty space.'],
+          ['paper-cutout', 'בובות נייר', 'Paper Cut-out Puppet — layered torn and cut construction paper with soft drop shadows, parts hinge like a paper puppet, black paper sky with paper stars.'],
+          ['voxel-3d', 'פיקסלים בתלת-ממד', 'HD Pixel Sprite 3D — voxel look: the lander built from small cubes, real 3D lighting and shadows, a glowing engine and a dust glow on the ground.'],
+          ['cardboard', 'דיורמה מקרטון', 'Cardboard Diorama — everything cut from corrugated cardboard and painted by hand, held on visible sticks and strings like a school diorama, warm desk-lamp light.'],
+          ['counter', 'ספירה לאחור', 'Minimal Counter Story — pure black, a white minimal lander, a big number at the top counting the altitude down to 0, one short line of text at the bottom.'],
+          ['hand-puppet-theatre', 'תיאטרון בובות', 'Hand Puppet Theatre — a little puppet stage with red velvet curtains, the lander moves on a visible rod, a painted backdrop of the Moon and Earth, warm footlights.'],
+          ['whiteboard', 'לוח מחיק', 'Whiteboard Explainer — a white board, a hand with a marker draws the scene line by line as it happens, black marker lines, a few arrows and labels.'],
+          ['pixel-art', 'פיקסל ארט', 'Pixel Art — 16-bit arcade game, chunky pixels, limited retro palette, starry navy sky, pixel craters.'],
+          ['limited-animation', 'מצוירים של פעם', 'Limited Animation — a 1960s TV cartoon: flat colors, thick outlines, few drawings per second, simple geometric rocks, a big bold flame shape.'],
+          ['neon-lowpoly', 'ניאון בתלת-ממד', 'Low-Poly Neon 3D — low-poly 3D on a dark background, glowing neon edges, purple and orange light, a short radio line in white text.'],
+          ['woodcut', 'חיתוך עץ', 'Woodcut Print — an old woodcut print: carved black lines and cross-hatching on off-white paper, one spot color (red), slightly uneven ink.'],
+          ['sketchnote', 'סקיצה במחברת', 'Sketchnote — notebook sketchnote: marker doodles, a hand-lettered title banner, small labels and arrows, a few spot colors on cream paper.'],
+          ['shadow-puppets', 'צלליות צבעוניות', 'Colored Shadow Puppetry — translucent colored puppets backlit on a glowing warm paper screen, visible rods, a soft light flicker.'],
+          ['stop-motion-clay', 'פלסטלינה', 'Stop-Motion Clay — claymation: everything sculpted from plasticine, visible fingerprints and soft rounded shapes, slight wobble, animated on twos like a real stop-motion film.'],
+          ['silent-film', 'סרט אילם', 'Silent Film — a 1920s silent film: black and white with a blue-grey tint, film grain, scratches, flicker, vignette, the caption on an intertitle card.'],
+          ['origami', 'אוריגמי', 'Origami Papercraft — the lander, the Moon and the stars folded from paper, visible folds and paper edges, soft studio light, stars hung on threads.'],
+        ].map(([id, name, line], i) => (
+          <div key={id} className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+            <video src={`/guides/claude-animation-styles/moon/${id}.mp4`} poster={`/guides/claude-animation-styles/moon/poster-${id}.jpg`} controls playsInline preload="none" loop className="w-full bg-black" />
+            <div className="px-4 py-3">
+              <p className="text-orci-cyan font-bold text-lg text-center mb-2">{i + 1}. {name}</p>
+              <CopyPrompt prompt={line} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
     {/* Tips */}
     <div className="cap-card bg-orci-cyan/5 border border-orci-cyan/30">
       <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
@@ -128,6 +212,7 @@ Return only the complete HTML file.`} />
       </h2>
       <ul className="list-none space-y-3 mb-2">
         <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="pr-4 block">9 מתוך 10 הסגנונות יצאו טובים כבר בניסיון הראשון. בפיקסל ארט האוטו יצא קטן, ותוקן בהודעה אחת: <span className="text-orci-cyan font-bold">"the car is too small, make it bigger"</span>. ככה מתקנים כל דבר.</span></li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="pr-4 block">בחלק 2, 16 מתוך 17 הסגנונות יצאו טובים כבר בניסיון הראשון. בניאון המסך נשאר שחור, כי היה באג בקוד. אם זה קורה לכם, פותחים את הקונסול (בכרום: <span className="text-orci-cyan font-bold">F12 ← Console</span>), מעתיקים ל-Claude את השגיאה האדומה ומבקשים לתקן. אצלנו זה תוקן בהודעה אחת.</span></li>
         <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="pr-4 block">בסגנונות התלת-ממד (PS2, CGI, "ככה זה עובד בסוד") הקוד ארוך יותר. אם Claude נעצר באמצע, כותבים לו <span className="text-orci-cyan font-bold">continue</span>.</span></li>
         <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="pr-4 block">הסיפור יכול להיות כל דבר: המוצר שלכם, העסק או חדשה של היום. משפט אחד ברור עם רגע שיא אחד עובד הכי טוב.</span></li>
       </ul>
