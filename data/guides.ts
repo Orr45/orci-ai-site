@@ -15,6 +15,19 @@ export interface GuideData {
 
 export const GUIDES: GuideData[] = [
   {
+    id: 'claude-travel-reel',
+    title: 'הטיול שלכם ברילס אחד',
+    description: 'זורקים ל-Claude Code את התיקייה מהחופשה, ומקבלים רילס חתוך על הביט עם מטוס שטס על המסלול',
+    summary: 'מאות סרטונים מהחופשה ואף אחד לא נערך? מורידים סקיל אחד ל-Claude Code וגוררים אליו את התיקייה. הוא קורא איפה ומתי צולם כל סרטון ותמונה, מטיס מטוס על המסלול האמיתי עם תמונות פולארויד מכל עצירה, בוחר את הרגעים הכי יפים וחותך אותם על הביט של השיר שלכם. חינם, רץ על המחשב שלכם, כולל את הסקיל להורדה.',
+    image: '/guides/guide-claude-travel-reel.png',
+    href: '/guides/claude-travel-reel',
+    category: 'יצירת תוכן',
+    popular: false,
+    isNew: true,
+    date: '2026-11-28',
+    free: false,
+  },
+  {
     id: 'claude-code-20-effects',
     title: '20 אפקטים ש-Claude Code יכול להכין עבורכם',
     description: '20 אפקטי וידאו לריל, מפריים מנגה ושורת כפילים ועד שטר כסף ונעלם ברוח, שנכתבים בקוד עם Claude Code ו-HyperFrames ורצים על הצילום שלכם',
