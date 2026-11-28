@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>שוד הסופגניות · משימה בפלורנטין</title>
+    <meta name="description" content="סבתא רחל שדדה את המאפייה של משה. ברחו מהמשטרה על הקלנועית, אספו סופגניות ושרדו את כל 8 הנרות." />
+    <meta property="og:title" content="שוד הסופגניות 🍩🚓" />
+    <meta property="og:description" content="כמה סופגניות תספיקו לאסוף לפני שהמשטרה תתפוס את סבתא רחל?" />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/play/sufganiyot/game.css" />
+    <script type="importmap">{ "imports": { "three": "/ir/vendor/three.module.min.js" } }</script>
+  </head>
+  <body>
+    <canvas id="gl" aria-label="רחוב בפלורנטין בלילה, סבתא על קלנועית בורחת מהמשטרה"></canvas>
+
+    <div id="hud" hidden>
+      <div id="bars" aria-hidden="true"><i class="b life"><b></b></i><i class="b sugar"><b></b></i><i class="b calm"><b></b></i></div>
+      <div id="tr">
+        <div id="wanted" aria-label="רמת מבוקש"></div>
+        <div id="money">₪0</div>
+        <div id="sfline"><span id="sfn">0</span> סופגניות</div>
+        <div id="gain" hidden></div>
+      </div>
+      <div id="toast" hidden></div>
+      <div id="mapwrap" aria-hidden="true"><div id="place">פלורנטין, תל אביב</div><canvas id="minimap" width="300" height="168"></canvas></div>
+      <div id="candles" aria-hidden="true"><span class="hanuk" id="hanuk"></span><span id="nightn">נר ראשון</span></div>
+      <div id="objective"></div>
+      <div id="area" hidden></div>
+      <div class="watermark" aria-hidden="true">ORCIAI</div>
+    </div>
+    <div id="card" hidden><i></i><small>משימה חדשה</small><b>שוד הסופגניות</b><span>ברחי מהמשטרה עם השלל.</span><span>אספי סופגניות ושרדי את כל 8 הנרות.</span></div>
+    <div id="intro" hidden><video id="introv" playsinline preload="auto" src="/play/sufganiyot/assets/intro.mp4"></video></div>
+    <div id="busted" hidden><b id="bt">נעצרת</b><span id="why">המשטרה תפסה את סבתא</span></div>
+    <button id="skip" type="button" hidden>דלג ⏭</button>
+    <button id="mute" type="button" aria-label="השתקת סאונד">🔊</button>
+    <div id="swipehint" hidden><span>👈 👉 החלפת נתיב</span><span>👆 קפיצה · 👇 התכופפות</span></div>
+
+    <section id="start" class="sheet" aria-labelledby="t1">
+      <img class="logo" src="/play/sufganiyot/assets/logo_vi.webp" alt="VI שוד הסופגניות · גרסת פלורנטין" id="t1" />
+      <p class="sub">סבתא רחל (82) שדדה את המאפייה של משה, והמשטרה כבר בדרך. ברחו על הקלנועית דרך תל אביב, אספו סופגניות ושרדו את כל 8 הנרות.</p>
+      <ul class="how">
+        <li>👈👉 החליקו לצדדים להחלפת נתיב · 👆 קפיצה · 👇 התכופפות</li>
+        <li>🚓 נכנסתם בניידת או בסיר הטיגון? המשימה נכשלה</li>
+        <li>🗑️ נתקלתם במשהו קטן? הניידות מתקרבות. עוד פעם תוך 6 שניות ואתם עצורים</li>
+        <li>🍓 שלולית ריבה מחליקה: קופצים מעליה · 📸 מצלמת אכיפה לוקחת 10 סופגניות</li>
+      </ul>
+      <button id="go" class="btn primary" type="button">התחילו משימה</button>
+      <div class="board" id="boardA"><h2>🏆 אלופי היום</h2><ol id="top"><li class="muted">טוען...</li></ol></div>
+      <p class="prize" id="best" hidden></p>
+      <p class="legal">משחק חנוכה של ORCIAI · פרודיה, לא קשור לשום משחק קיים</p>
+    </section>
+
+    <section id="over" class="sheet" hidden aria-live="polite">
+      <div class="big"><b id="osf">0</b> סופגניות · <span id="omoney">₪0</span></div>
+      <div class="sub" id="onight"></div>
+      <div class="score" id="obest"></div>
+      <form id="sub" autocomplete="off">
+        <label for="handle">שם המשתמש שלכם באינסטגרם / טיקטוק</label>
+        <div class="search"><span aria-hidden="true">@</span><input id="handle" dir="ltr" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="your_name" required /></div>
+        <button class="btn primary" type="submit" id="send">🏆 לטבלת השיאים</button>
+      </form>
+      <div id="rank" class="rank" hidden></div>
+      <div class="row">
+        <button id="again" class="btn primary" type="button">משימה חוזרת</button>
+        <button id="share" class="btn" type="button">📤 שיתוף</button>
+      </div>
+      <div class="board" id="boardB"><h2>🏆 אלופי היום</h2><ol id="top2"></ol></div>
+      <p class="legal">משחק חנוכה של ORCIAI · חג אורים שמח</p>
+    </section>
+
+    <div id="loading">מטגנים סופגניות...</div>
+    <script type="module" src="/play/sufganiyot/game.js"></script>
+  </body>
+</html>

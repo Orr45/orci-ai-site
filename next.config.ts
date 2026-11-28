@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/ir", destination: "/ir/index.html" },
       { source: "/ir/roadster", destination: "/ir/roadster/index.html" },
+      // שוד הסופגניות: the Hanukkah game behind the GTA-style reel (CTA "סופגניה"); short link /sufganiyot
+      { source: "/sufganiyot", destination: "/play/sufganiyot/index.html" },
+      { source: "/play/sufganiyot", destination: "/play/sufganiyot/index.html" },
     ];
   },
   images: {
