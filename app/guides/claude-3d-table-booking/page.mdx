@@ -1,0 +1,303 @@
+import Image from 'next/image'
+import { CopyPrompt } from '@/components/ui/CopyPrompt'
+import { Footer } from '@/components/layout/Footer'
+
+export const metadata = {
+  title: 'מזמינים שולחן בתלת-ממד עם Claude Code | Orci AI',
+  description: 'עמוד הזמנה לעסק שבו לוחצים על שולחן ורואים את הנוף ממנו לפני שמזמינים. פרומפט אחד ל-Claude Code, קובץ אחד שרץ בדפדפן, בלי להתקין כלום.',
+}
+
+<div className="min-h-screen">
+
+{/* Hero Section */}
+<section className="cap-section cap-section-teal">
+  <div className="max-w-7xl mx-auto px-6">
+    <div className="cap-card text-center">
+      <h1 className="cap-hero-title mb-6 text-orci-cyan">
+        מזמינים שולחן <span className="whitespace-nowrap">בתלת-ממד</span> <span className="whitespace-nowrap">עם Claude Code</span>
+      </h1>
+      <div className="text-xl md:text-2xl text-slate-300 leading-relaxed mb-6">
+        לוחצים על שולחן במסעדה, ורואים את הנוף ממנו לפני שמזמינים. פרומפט אחד, קובץ אחד שרץ בדפדפן, ומחליפים בו רק את הפרטים של העסק שלכם.
+      </div>
+
+      {/* Tools Badges */}
+      <div className="flex flex-wrap gap-3 justify-center">
+        <span className="cap-badge text-sm">🤖 Claude Code</span>
+        <span className="cap-badge text-sm">🧊 Three.js</span>
+        <span className="cap-badge text-sm">🌐 רץ בדפדפן</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Main Content */}
+<article className="cap-section cap-section-white">
+  <div className="max-w-4xl mx-auto px-6 space-y-8">
+
+    {/* The reel */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        הסרטון
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        "מזח 12" היא מסעדה בדויה על הים. כל העמוד, מהמסעדה בתלת-ממד ועד כרטיס ההזמנה, נכתב ב-<span className="text-orci-cyan font-bold">Claude Code</span> (הגרסה של Claude שעובדת ישירות על המחשב), בלי שורת קוד ידנית.
+      </div>
+      <div className="my-8 max-w-sm mx-auto">
+        <video src="/guides/claude-3d-table-booking/reel.mp4" poster="/guides/claude-3d-table-booking/poster-reel.jpg" controls playsInline preload="none" className="w-full rounded-2xl bg-black" />
+        <p className="text-center text-sm text-orci-cyan font-bold mt-2">הסרטון המלא</p>
+      </div>
+      <div className="text-center">
+        <a href="/play/mezach12/index.html" target="_blank" rel="noopener noreferrer" className="cap-btn cap-btn-primary inline-flex">נסו את העמוד בעצמכם ←</a>
+      </div>
+    </div>
+
+    {/* What you need */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        לפני הכל: מה צריך
+      </h2>
+      <ul className="list-none space-y-3 mb-6">
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">Claude Code</span>: נכלל במנוי של Claude. אפשר באפליקציה של Claude למחשב, או בטרמינל.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">תיקייה ריקה</span>: פותחים אותה ב-Claude Code. העמוד יישמר שם כקובץ אחד, index.html.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">דפדפן</span>: Chrome או כל דפדפן אחר. לא מתקינים כלום: ספריית התלת-ממד (Three.js) נטענת מתוך העמוד.</li>
+      </ul>
+      <div className="rounded-xl border border-orci-cyan/40 bg-orci-cyan/5 p-5 mt-6">
+        <div className="text-lg text-slate-300 leading-relaxed">
+          <span className="text-orci-cyan font-bold">כמה זה עולה:</span> מעבר למנוי של Claude, כלום. אין תמונות שמייצרים, ואין שרת: הכול נבנה מקוד.
+        </div>
+      </div>
+    </div>
+
+    {/* Step 1 */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 1: ממלאים את הפרטים של העסק
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        בפרומפט יש חמש שורות בסוגריים מרובעים. זה כל מה שמשתנה מעסק לעסק. ככה מילאנו אותן במזח 12:
+      </div>
+      <ul className="list-none space-y-3 mb-6">
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">המקום</span>: מסעדה על החוף, עם מזח עץ שנכנס לים וסוכה בסופו.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">האזורים</span>: קו ראשון לים (מינימום ₪180), הדק (בלי מינימום), הבר.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">מה מזמינים</span>: שולחנות לזוג ולארבעה, וחלק מהם כבר תפוסים.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">הזמן והכמות</span>: הערב 20:30, 2 סועדים.</li>
+        <li className="text-lg text-slate-300 pr-6 relative"><span className="absolute right-0 text-orci-cyan">•</span><span className="text-orci-cyan font-bold">שדרוג VIP</span>: השולחן שבסוף המזח, ₪690 לזוג.</li>
+      </ul>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        זה עובד גם לאולם אירועים, לבר, לבית קפה, למועדון הופעות או לחדרים במלון. מה שחשוב: מקום שיש בו נוף שכדאי לראות לפני שמזמינים.
+      </div>
+    </div>
+
+    {/* Step 2 */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 2: מדביקים את הפרומפט
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        פותחים את התיקייה ב-Claude Code, מדביקים, וממלאים את הסוגריים. Claude בונה את העמוד, פותח אותו בדפדפן, עובר על כל השלבים ומתקן בעצמו מה שלא עובד. זה לוקח זמן: בבדיקה שלנו בערך 45 דקות, רובן בדיקות ותיקונים שהוא עושה לבד.
+      </div>
+      <details className="my-6" open>
+        <summary className="cursor-pointer text-orci-cyan font-bold text-lg mb-3 list-none">
+          📋 הפרומפט המלא
+        </summary>
+        <CopyPrompt prompt={`תבנה לי עמוד הזמנה תלת-ממדי ל[סוג העסק] בשם "[שם העסק]", בקובץ HTML אחד עם Three.js שרץ בדפדפן בלי להתקין כלום.
+
+המקום: [איך המקום נראה ומה רואים ממנו]
+האזורים: [3–4 אזורים: שם + מחיר או מינימום]
+מה מזמינים: [שולחנות / כיסאות / חדרים], בערך [מספר] בכל אזור, וחלק מהם כבר תפוסים.
+הזמן והכמות: [למשל: הערב 20:30, 2 סועדים]
+שדרוג VIP: [מקום מיוחד אחד + מחיר]
+
+איך זה עובד:
+1. נכנסים לעמוד ורואים את כל המקום מלמעלה. כשהעכבר עובר על אזור, הוא נדלק ומופיעה תגית עם השם, המחיר וכמה מקומות נשארו.
+2. לחיצה על אזור מטיסה את המצלמה פנימה. מקום פנוי מסומן בטבעת מאירה, ומקום תפוס כהה עם התגית "תפוס".
+3. לחיצה על מקום פנוי מושיבה את המצלמה בגובה העיניים באותו מקום, ומשם רואים את הנוף.
+4. נכנס כרטיס הזמנה שמסתובב פנימה, ובו צילום של הנוף מהמקום שבחרו ופרטי ההזמנה: אזור, מקום, תאריך, שעה, כמות ומחיר.
+5. בכרטיס יש כפתור שדרוג: הכרטיס מתהפך לכרטיס VIP כהה, ולחיצה מטיסה את המצלמה למקום ה-VIP.
+6. "אישור הזמנה" מציג פתק "המקום שלך שמור", והמצלמה עולה בחזרה למבט מלמעלה.
+
+עיצוב: [ערב / יום], תאורה חמה, שייראה כמו משחק מלוטש ולא כמו שרטוט. כל הטקסט בעברית, מימין לשמאל. שיעבוד גם בטלפון (נגיעה במקום עכבר). מעברי מצלמה חלקים שלא עוברים דרך קירות או גגות. בלי תמונות או קבצים מבחוץ: הכול מקוד ומצורות של Three.js.
+
+בסוף תפתח את העמוד בדפדפן, תעבור על כל ששת השלבים ותתקן מה שלא עובד.`} />
+      </details>
+    </div>
+
+    {/* Step 3 */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 3: מה יוצא, שלב אחרי שלב
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        אלה צילומי מסך מהעמוד של מזח 12, לפי ששת השלבים שבפרומפט:
+      </div>
+      <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/01-aerial-zone.jpg" alt="המסעדה מלמעלה, ואזור קו ראשון לים נדלק מתחת לעכבר עם תגית מחיר" width={1200} height={675} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">1. אזור נדלק מתחת לעכבר</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/02-zone-table.jpg" alt="בתוך האזור: שולחן פנוי עם טבעת מאירה ותגית פנוי 20:30" width={1200} height={675} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">2. בתוך האזור: פנוי מול תפוס</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/03-seat-view.jpg" alt="המבט מהכיסא: ים, ירח והמזח" width={1200} height={675} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">3. יושבים, ורואים את הנוף</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/04-card.jpg" alt="כרטיס ההזמנה עם תמונת הנוף מהשולחן" width={1200} height={675} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">4. כרטיס הזמנה עם הנוף מהכיסא</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/05-vip-card.jpg" alt="הכרטיס מתהפך לכרטיס VIP כהה של שולחן המזח" width={1200} height={675} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">5. שדרוג: הכרטיס מתהפך ל-VIP</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/06-pier.jpg" alt="שולחן המזח: הים הפתוח, הירח ופס אישור ההזמנה" width={1200} height={675} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">5. טסים לשולחן שבסוף המזח</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20 sm:col-span-2">
+          <Image src="/guides/claude-3d-table-booking/07-done.jpg" alt="הפתק השולחן שלך שמור" width={1200} height={675} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">6. "השולחן שלך שמור", והמצלמה עולה למעלה</p></div>
+        </div>
+      </div>
+    </div>
+
+    {/* Tested on another business */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        בדקנו: אותו פרומפט, אולם אירועים
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        לפני שפרסמנו, נתנו את הפרומפט ל-<span className="text-orci-cyan font-bold">Claude Code</span> נקי, בלי שום דבר מהמסעדה, ומילאנו בו אולם אירועים לערב גאלה. כל ששת השלבים עבדו, גם בטלפון. אלה צילומי מסך מהעמוד שיצא:
+      </div>
+      <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/hall-1-aerial.jpg" alt="האולם מלמעלה, ואזור ליד הרחבה נדלק עם מחיר ומקומות פנויים" width={1200} height={750} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">אזור נדלק עם מחיר ומקומות פנויים</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/hall-2-seat.jpg" alt="המבט מהשולחן אל הבמה והלהקה" width={1200} height={750} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">המבט מהשולחן אל הבמה</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/hall-3-card.jpg" alt="כרטיס ההזמנה עם הנוף מהשולחן והמחיר לארבעה אורחים" width={1200} height={750} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">כרטיס ההזמנה עם הנוף</p></div>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-orci-cyan/25 bg-black/20">
+          <Image src="/guides/claude-3d-table-booking/hall-4-vip.jpg" alt="כרטיס VIP כהה של שולחן הכבוד ליד הלהקה" width={1200} height={750} className="w-full h-auto" />
+          <div className="px-4 py-3 text-center"><p className="text-orci-cyan font-bold text-base">שדרוג: שולחן הכבוד ליד הלהקה</p></div>
+        </div>
+      </div>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        שימו לב לפתרון של Claude: אולם סגור אי אפשר לראות מלמעלה, אז הוא הסתיר את הגג והנמיך את הקיר הקרוב, כמו חתך של דגם. את זה לא כתבנו בפרומפט. ככה זה נראה כשממלאים את הסוגריים:
+      </div>
+      <details className="my-6">
+        <summary className="cursor-pointer text-orci-cyan font-bold text-lg mb-3 list-none">
+          📋 הפרומפט של האולם, מלא
+        </summary>
+        <CopyPrompt prompt={`תבנה לי עמוד הזמנה תלת-ממדי לאולם אירועים בשם "אולם לדוגמה", בקובץ HTML אחד עם Three.js שרץ בדפדפן בלי להתקין כלום.
+
+המקום: אולם אירועים גדול עם רחבת ריקודים באמצע, במה עם להקה בצד אחד ונברשות תלויות מהתקרה. בערב גאלה מזמינים שולחן.
+האזורים: ליד הרחבה (₪450 לאדם), מרכז האולם (₪380 לאדם), גלריה מוגבהת (₪320 לאדם)
+מה מזמינים: שולחנות עגולים, בערך 8 בכל אזור, וחלק מהם כבר תפוסים.
+הזמן והכמות: יום חמישי 20:00, 4 אורחים
+שדרוג VIP: שולחן הכבוד על הבמה הקטנה ליד הלהקה, ₪2,400 לשולחן
+
+איך זה עובד:
+1. נכנסים לעמוד ורואים את כל המקום מלמעלה. כשהעכבר עובר על אזור, הוא נדלק ומופיעה תגית עם השם, המחיר וכמה מקומות נשארו.
+2. לחיצה על אזור מטיסה את המצלמה פנימה. מקום פנוי מסומן בטבעת מאירה, ומקום תפוס כהה עם התגית "תפוס".
+3. לחיצה על מקום פנוי מושיבה את המצלמה בגובה העיניים באותו מקום, ומשם רואים את הנוף.
+4. נכנס כרטיס הזמנה שמסתובב פנימה, ובו צילום של הנוף מהמקום שבחרו ופרטי ההזמנה: אזור, מקום, תאריך, שעה, כמות ומחיר.
+5. בכרטיס יש כפתור שדרוג: הכרטיס מתהפך לכרטיס VIP כהה, ולחיצה מטיסה את המצלמה למקום ה-VIP.
+6. "אישור הזמנה" מציג פתק "המקום שלך שמור", והמצלמה עולה בחזרה למבט מלמעלה.
+
+עיצוב: ערב, תאורה חמה, שייראה כמו משחק מלוטש ולא כמו שרטוט. כל הטקסט בעברית, מימין לשמאל. שיעבוד גם בטלפון (נגיעה במקום עכבר). מעברי מצלמה חלקים שלא עוברים דרך קירות או גגות. בלי תמונות או קבצים מבחוץ: הכול מקוד ומצורות של Three.js.
+
+בסוף תפתח את העמוד בדפדפן, תעבור על כל ששת השלבים ותתקן מה שלא עובד.`} />
+      </details>
+    </div>
+
+    {/* Step 4 */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 4: מלטשים
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        הגרסה הראשונה כבר עובדת. מכאן כל שיפור הוא משפט אחד. אלה התיקונים שעשינו במזח 12:
+      </div>
+      <CopyPrompt prompt="כשהמצלמה טסה לשולחן ה-VIP היא עוברת דרך הגג. תרים את המסלול מעל הגג ותוריד אותה רק בסוף." />
+      <CopyPrompt prompt="כשהכרטיס ההפוך (VIP) נעלם, לרגע רואים את הצד הקדמי שלו הפוך, כמו במראה. תעביר את השקיפות לשני הצדדים של הכרטיס במקום לכרטיס עצמו." />
+      <CopyPrompt prompt="תפתח את העמוד ברוחב של טלפון. תגדיל את הכרטיס ואת הכפתורים, ותוודא שהכול עובד בנגיעה." />
+      <div className="text-lg text-slate-300 leading-relaxed mb-4 mt-4">
+        עוד רעיונות: שמות אמיתיים לשולחנות, שעות נוספות לבחירה, או כפתור שמעביר את ההזמנה לוואטסאפ של העסק.
+      </div>
+    </div>
+
+    {/* Step 5 */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 5: מצלמים את זה לריל
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        כדי שהסרטון ייראה חלק, לא מזיזים את העכבר ביד. מבקשים מ-Claude הדגמה שרצה לבד:
+      </div>
+      <CopyPrompt prompt="תוסיף מקש D שמריץ הדגמה אוטומטית של כל ששת השלבים, בערך 28 שניות, עם סמן עכבר שזז לבד ועיגול קטן בכל לחיצה. ותוסיף מקש F למסך מלא." />
+      <div className="text-lg text-slate-300 leading-relaxed mb-4 mt-4">
+        פותחים את העמוד במסך מלא, מכבים את האור בחדר, מצלמים את המסך בטלפון ולוחצים D. כמו בסרטון: מחשב אמיתי, מוזיקה ושורת טקסט אחת.
+      </div>
+    </div>
+
+    {/* Step 6 */}
+    <div className="cap-card">
+      <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orci-cyan">
+        שלב 6: מעלים לאוויר
+      </h2>
+      <div className="text-lg text-slate-300 leading-relaxed mb-4">
+        כל העמוד הוא קובץ אחד, ולכן אפשר להעלות אותו לכל אחסון של אתרים סטטיים. הדרך הכי מהירה: <span className="text-orci-cyan font-bold">Netlify Drop</span>, גוררים את התיקייה לחלון בדפדפן ומקבלים קישור. את הקישור שמים בביו, בגוגל של העסק או בהודעת הוואטסאפ ללקוחות.
+      </div>
+    </div>
+
+    {/* Result Card */}
+    <div className="cap-card border-2 border-orci-cyan">
+      <div className="text-center">
+        <div className="text-6xl mb-6">🔥</div>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-orci-cyan">
+          התוצאה
+        </h2>
+        <div className="text-xl md:text-2xl text-slate-300 leading-relaxed mb-4">
+          עמוד הזמנה שבו הלקוח <span className="text-orci-cyan font-bold">רואה את הנוף מהשולחן</span> לפני שהוא מזמין, במקום רשימת שעות אפורה. קובץ אחד, רץ בכל דפדפן.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+{/* CTA Section */}
+<section className="cap-section cap-section-teal">
+  <div className="max-w-4xl mx-auto px-6">
+    <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 md:p-12 text-center shadow-2xl">
+      <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">
+        רוצים להישאר מעודכנים?
+      </h2>
+      <div className="text-gray-300 mb-6 text-lg">
+        הצטרפו לקבוצת הווטסאפ של Orci AI: מדריכים חדשים כל שבוע
+      </div>
+      <a
+        href="https://chat.whatsapp.com/FWfA1JK4NQ93apZAFNOB3n?s=cl&p=i&ilr=0"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="cap-btn cap-btn-primary inline-flex"
+      >
+        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        הצטרפו לקבוצה
+      </a>
+    </div>
+  </div>
+</section>
+
+<Footer />
+
+</div>
