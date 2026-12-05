@@ -7,7 +7,7 @@ import { Check, Plus, Send } from 'lucide-react';
 import { Footer } from '@/components/layout/Footer';
 import { TESTIMONIALS } from '@/data/testimonials';
 import s from './products.module.css';
-import { OFFER_ENDS } from '@/data/offer';
+import { OFFER_ENDS, OFFER_ENDS_LABEL, OFFER_MONTHS } from '@/data/offer';
 import { BRANDS } from '@/data/works';
 import { Stretch, Sticker } from '@/components/work/motion';
 import { WorkGallery } from '@/components/work/WorkGallery';
@@ -356,7 +356,10 @@ export default function ProductsPage() {
                 <span className={s.priceNow}>
                   3,600 ₪<span className={s.pricePer}>לחודש</span>
                 </span>
-                <span className={`${s.sticker} ${s.stLime} ${s.saveChip}`}>חוסכים 600 ₪ בחודש</span>
+                <span className={`${s.sticker} ${s.stLime} ${s.saveChip}`}>
+                  {OFFER_MONTHS} · חוסכים 1,200 ₪
+                </span>
+                <span className={s.offerTerms}>למי שסוגר עד {OFFER_ENDS_LABEL}. מהחודש השלישי 4,200 ₪.</span>
               </div>
             )}
             <ul className={s.includes}>

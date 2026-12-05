@@ -16,7 +16,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { GUIDES } from '@/data/guides';
-import { OFFER_ENDS, OFFER_ENDS_LABEL, OFFER_PRICE } from '@/data/offer';
+import { OFFER_ENDS, OFFER_ENDS_LABEL, OFFER_MONTHS, OFFER_PRICE } from '@/data/offer';
 import { track } from '@/components/OrciTracker';
 
 type Audience = 'business' | 'learner';
@@ -117,7 +117,7 @@ export default function AudienceHook() {
             <h2 id="hook-title" className="hook-title">פרסומות לעסק שלכם — בלי יום צילום</h2>
             <p className="hook-text">
               4 סרטוני פרסומת ו-8 פוסטים בכל חודש, מהעסק האמיתי שלכם.
-              {offerOn ? ` ${OFFER_PRICE} לחודש במחיר השקה, ` : ' '}בלי התחייבות.
+              {offerOn ? ` ${OFFER_PRICE} לחודש ${OFFER_MONTHS} למי שסוגר עד ${OFFER_ENDS_LABEL}, ` : ' '}בלי התחייבות.
             </p>
             <a className="cap-btn cap-btn-whatsapp hook-cta" data-track-label="popup-business" target="_blank" rel="noopener noreferrer"
               href={WA('היי אור! ראיתי את העבודות באתר ואשמח לשמוע על החבילה לעסק שלי')} onClick={close}>
